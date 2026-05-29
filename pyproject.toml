@@ -1,0 +1,21 @@
+[project]
+name = "endgame-duckdb"
+version = "0.1.0"
+description = "Python port of the end-game retirement simulator using DuckDB."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=0.9.0",
+    "python-dateutil>=2.8.2"
+]
+
+[project.scripts]
+endgame-run = "endgame.cli:main"
+endgame-run-multiple = "endgame.cli:run_multiple"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["endgame*"]
